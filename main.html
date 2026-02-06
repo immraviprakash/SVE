@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Décor Consultation - Sri Vinayaka Enterprises</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .navbar {
+            width: 100%;
+            background-color: #6c63ff;
+            color: #fff;
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .navbar a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar a:hover {
+            color: #d1d1ff;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background-image: url('https://images.squarespace-cdn.com/content/v1/4fcf5c8684aef9ce6e0a44b0/1553865764646-TCSZN4AL6W4NYRNMXMSI/Interior+Design+Studio');
+            background-size: cover;
+            background-position: center;
+        }
+        .content {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px;
+            transition: transform 0.3s;
+        }
+        .content:hover {
+            transform: translateY(-5px);
+        }
+        .content h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .content p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #666;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus {
+            border: 1px solid #6c63ff;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            color: #fff;
+            background-color: #6c63ff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #554dbf;
+        }
+        .form-group {
+            width: 100%;
+        }
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        .image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            padding: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        .image:hover {
+            transform: translateY(-5px);
+        }
+        .image img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .image img:hover {
+            transform: scale(1.1);
+        }
+        .info {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .info:hover {
+            transform: translateY(-5px);
+        }
+        .info h2 {
+            font-family: 'Times New Roman', serif;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .info p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #666;
+            line-height: 1.8;
+        }
+        .cover-image {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .section {
+            padding: 30px;
+            margin: 20px 0;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        .section h2 {
+            font-family: 'Times New Roman', serif;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .section p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #666;
+            line-height: 1.8;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+        .button-container a {
+            background-color: #6c63ff;
+            color: #fff;
+            padding: 15px 30px;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .button-container a:hover {
+            background-color: #554dbf;
+            transform: translateY(-5px);
+        }
+        .columns {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        .column {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .column:hover {
+            transform: translateY(-5px);
+        }
+        .column h3 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .column p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .column a {
+            display: inline-block;
+            background-color: #6c63ff;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .column a:hover {
+            background-color: #554dbf;
+            transform: translateY(-5px);
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .content, .image {
+                margin: 10px 0;
+            }
+            .button-container {
+                flex-direction: column;
+            }
+            .button-container a {
+                margin: 10px 0;
+            }
+            .columns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .column {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="contact.html">Contact Us</a>
+        <a href="#works">Our Works</a>
+        <a href="https://www.google.com/maps/place/Mahanth+Hospital/@12.9078947,77.6209645,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae14ee6aaaaaab:0xdc3023cd44176f00!8m2!3d12.9078947!4d77.6235394!16s%2Fg%2F11g8w4y26b?entry=ttu" target="_blank" class="location-btn">Location</a>
+    </div>
+    <div class="container">
+        <div class="content">
+            <h1>Sri Vinayaka Enterprises</h1>
+            <h1>Ready for a Home Décor Makeover?</h1>
+            <p>Share your contact details, and we'll connect with you to schedule your consultation slot.</p>            
+            <form id="consultationForm">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="mobile" name="mobile" placeholder="Mobile number" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="pincode" name="pincode" placeholder="Pincode" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Email ID" required>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="whatsappUpdates" name="whatsappUpdates">
+                    <label for="whatsappUpdates">Yes, I would like to receive important updates and notifications on WhatsApp</label>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+        <div class="image">
+            <img src="https://images.shiksha.com/mediadata/shikshaOnline/mailers/2021/naukri-learning/dec/30dec/Interior-Designer.jpg" alt="Home Décor Consultation">
+        </div>
+    </div>
+    <div class="info" id="info">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/0014-patricksutton-1-6-17-crop-small-1-1586470839.jpg" alt="Cover" class="cover-image">
+        <h2>More About Us</h2>
+        <p>Sri Vinayaka Enterprises, headquartered in the vibrant city of Bengaluru, India, stands tall as a beacon of excellence in the realm of interior decoration and contracting. Founded on the principles of creativity, craftsmanship, and client satisfaction, Sri Vinayaka Enterprises has carved a niche for itself in the competitive landscape of the industry.</p>
+        <p>Established with a vision to redefine living and working spaces, Sri Vinayaka Enterprises brings together a team of passionate professionals dedicated to transforming dreams into reality. With a keen eye for detail and a commitment to excellence, the company has earned the trust and admiration of clients across the region.</p>
+        <p>We offer comprehensive solutions tailored to meet our clients' needs, including interior decoration, woodworks, and building contracts. Our commitment to excellence is reflected in our approach to delivering timely and high-quality services.</p>
+        <p>At Sri Vinayaka Enterprises, we believe in fostering long-term partnerships with our clients through continuous knowledge sharing and value creation. We are dedicated to empowering our clients by providing sound financial solutions and expert advice that add tangible value to their businesses.</p>
+        <p>Our services encompass a wide range of offerings, including interior decoration, woodworks, building contracts, and more. We specialize in delivering bespoke solutions that meet the unique requirements of each client, ensuring complete satisfaction and success in every project we undertake.</p>
+        <p>With a focus on compliance with legal requirements and industry regulations, Sri Vinayaka Enterprises is committed to delivering superior quality services that exceed our clients' expectations. We prioritize deploying experienced teams with industry-specific knowledge and expertise to ensure the success of every project.</p>
+    </div>
+    <div class="columns">
+        <div class="column">
+            <h3>Our Works</h3>
+            <p>Explore our portfolio of completed projects showcasing our expertise in interior decoration, woodworks, and building contracts.</p>
+            <a href="#works">View Works</a>
+        </div>
+        <div class="column">
+            <h3>Contact Us</h3>
+            <p>For inquiries, consultations, or more information about our services, please get in touch with us. We're here to help you transform your space.</p>
+            <a href="contact.html">Get in Touch</a>
+        </div>
+        <div class="column">
+            <h3>Location</h3>
+            <p>Visit us at our office or find us on the map to get directions to our location.</p>
+            <a href="https://www.google.com/maps/place/Mahanth+Hospital/@12.9078947,77.6209645,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae14ee6aaaaaab:0xdc3023cd44176f00!8m2!3d12.9078947!4d77.6235394!16s%2Fg%2F11g8w4y26b?entry=ttu" target="_blank">Find Us</a>
+        </div>
+    </div>
+    <script>
+        document.getElementById('consultationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Form submitted successfully!');
+        });
+    </script>
+</body>
+</html>
